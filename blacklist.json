@@ -1,12 +1,97 @@
-https://s.nekobox.jp
-s.nekobox.jp
-long.nekobox.jp
-https://long.nekobox.jp
-x.gd
-https://x.gd
-is.gd
-https://is.gd
-kuku.lu
-https://kuku.lu
-https://bitly.com/
-bitly.com/
+{
+  "services": [
+    {
+      "id": "nekobox_short",
+      "name": "Nekobox Short",
+      "domain": "s.nekobox.jp",
+      "base_url": "https://s.nekobox.jp",
+      "type": "shortener",
+      "api": {
+        "endpoint": null,
+        "method": null,
+        "auth": null,
+        "notes": "公開API仕様は未確認。独自実装またはWeb UI前提"
+      }
+    },
+    {
+      "id": "nekobox_long",
+      "name": "Nekobox Long",
+      "domain": "long.nekobox.jp",
+      "base_url": "https://long.nekobox.jp",
+      "type": "expander_or_custom",
+      "api": {
+        "endpoint": null,
+        "method": null,
+        "auth": null,
+        "notes": "公開API仕様は未確認"
+      }
+    },
+    {
+      "id": "xgd",
+      "name": "X.gd",
+      "domain": "x.gd",
+      "base_url": "https://x.gd",
+      "type": "shortener",
+      "api": {
+        "endpoint": "https://x.gd/create.php",
+        "method": "GET",
+        "query_params": {
+          "url": "string",
+          "format": "json",
+          "shorturl": "string|optional"
+        },
+        "auth": null
+      }
+    },
+    {
+      "id": "isgd",
+      "name": "is.gd",
+      "domain": "is.gd",
+      "base_url": "https://is.gd",
+      "type": "shortener",
+      "api": {
+        "endpoint": "https://is.gd/create.php",
+        "method": "GET",
+        "query_params": {
+          "url": "string",
+          "format": "json",
+          "shorturl": "string|optional"
+        },
+        "auth": null
+      }
+    },
+    {
+      "id": "kukulu",
+      "name": "kuku.lu",
+      "domain": "kuku.lu",
+      "base_url": "https://kuku.lu",
+      "type": "shortener",
+      "api": {
+        "endpoint": null,
+        "method": null,
+        "auth": null,
+        "notes": "公開API仕様は要確認"
+      }
+    },
+    {
+      "id": "bitly",
+      "name": "Bitly",
+      "domain": "bitly.com",
+      "base_url": "https://bitly.com/",
+      "type": "shortener",
+      "api": {
+        "endpoint": "https://api-ssl.bitly.com/v4/shorten",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer <TOKEN>",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "long_url": "string",
+          "domain": "bit.ly"
+        },
+        "auth": "bearer_token"
+      }
+    }
+  ]
+}
